@@ -1,24 +1,270 @@
-<nav class="filter-nav">
-  <button data-filter="all">All Work</button>
-  <button data-filter="politics">Politics</button>
-  <button data-filter="culture">Culture</button>
-  <button data-filter="investigative">Investigative</button>
-</nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journalist Portfolio | [Name]</title>
+    
+    <!-- Google Fonts: Playfair for Headlines, Inter for Metadata -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
-<main class="portfolio-grid">
-  <!-- Portfolio Item 1 -->
-  <article class="work-item" data-category="politics">
-    <div class="meta">The Daily University • Oct 2025</div>
-    <h2>The Future of Student Voting Rights</h2>
-    <p>A deep dive into how new legislation affects campus turnout...</p>
-    <a href="link-to-story.html" class="read-more">Read Story →</a>
-  </article>
+    <style>
+        /* 1. DESIGN VARIABLES */
+        :root {
+            --ink: #1a1a1a;
+            --paper: #fdfcf8; /* "Book" off-white background */
+            --accent: #9b2226; /* Editorial Red */
+            --gray: #666;
+            --line: rgba(0,0,0,0.1);
+        }
 
-  <!-- Portfolio Item 2 (PDF Example) -->
-  <article class="work-item" data-category="investigative">
-    <div class="meta">City Gazette • June 2025</div>
-    <h2>Tracking Local Water Runoff</h2>
-    <p>A 3-month investigation into municipal waste management.</p>
-    <a href="assets/clippings/water-report.pdf" target="_blank" class="read-more">View Print PDF →</a>
-  </article>
-</main>
+        /* 2. BASE RESET */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 4vw;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 3. HEADER & LOGO */
+        header {
+            margin-bottom: 5rem;
+            text-align: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 2rem;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* 4. FILTER NAVIGATION */
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-nav button {
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: var(--gray);
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .filter-nav button.active {
+            color: var(--ink);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .filter-nav button:hover {
+            color: var(--accent);
+        }
+
+        /* 5. PORTFOLIO GRID */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 5rem 3rem;
+        }
+
+        /* 6. ARTICLE ITEM */
+        .work-item {
+            border-top: 1px solid var(--line);
+            padding-top: 1.5rem;
+            display: block; /* Required for filtering logic */
+            transition: transform 0.3s ease;
+        }
+
+        .work-item .meta {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .work-item h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .work-item h2:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .work-item p {
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .read-link {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--ink);
+            transition: all 0.2s;
+        }
+
+        .read-link:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        /* 7. FOOTER */
+        footer {
+            margin-top: 8rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Fix for Mobile */
+        @media (max-width: 600px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>[Friend's Name]</h1>
+        <p>Multimedia Journalist & Student at [University Name]</p>
+    </header>
+
+    <nav class="filter-nav" id="filter-buttons">
+        <button class="active" onclick="filterSelection('all')">All Work</button>
+        <button onclick="filterSelection('politics')">Politics</button>
+        <button onclick="filterSelection('culture')">Culture</button>
+        <button onclick="filterSelection('investigative')">Investigative</button>
+    </nav>
+
+    <main class="portfolio-grid" id="portfolio-grid">
+        
+        <!-- Article 1 -->
+        <article class="work-item politics">
+            <div class="meta">
+                <span>The Daily University</span>
+                <span>Oct 2025</span>
+            </div>
+            <h2>The Future of Student Voting Rights in 2026</h2>
+            <p>A comprehensive analysis of how recent legislative changes on campus registration are impacting voter turnout among first-time student voters.</p>
+            <a href="#" class="read-link">Read Story →</a>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="work-item investigative">
+            <div class="meta">
+                <span>City Gazette</span>
+                <span>June 2025</span>
+            </div>
+            <h2>Tracking Local Water Runoff</h2>
+            <p>A three-month investigation into municipal waste management systems and their impact on the local river ecosystem, supported by public record requests.</p>
+            <a href="#" class="read-link">View Investigation →</a>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="work-item culture">
+            <div class="meta">
+                <span>Arts Weekly</span>
+                <span>March 2025</span>
+            </div>
+            <h2>The Renaissance of Independent Cinema</h2>
+            <p>How local film collectives are reclaiming the narrative in an era dominated by streaming giants and big-budget franchise sequels.</p>
+            <a href="#" class="read-link">Read Feature →</a>
+        </article>
+
+        <!-- Article 4 (Example of more items) -->
+        <article class="work-item politics">
+            <div class="meta">
+                <span>The Daily University</span>
+                <span>Jan 2025</span>
+            </div>
+            <h2>Campus Policy and Sustainability</h2>
+            <p>Evaluating the university's progress on its promise to reach carbon neutrality by 2030 through institutional reform.</p>
+            <a href="#" class="read-link">Read Story →</a>
+        </article>
+
+    </main>
+
+    <footer>
+        <div>&copy; 2025 [Friend's Name]</div>
+        <div>Contact: name@email.com • LinkedIn • Twitter</div>
+    </footer>
+
+    <script>
+        function filterSelection(c) {
+            const items = document.getElementsByClassName("work-item");
+            const buttons = document.querySelectorAll(".filter-nav button");
+            
+            // Handle Active Button State
+            buttons.forEach(btn => {
+                btn.classList.remove("active");
+                if (btn.innerText.toLowerCase() === c || (c === 'all' && btn.innerText === 'All Work')) {
+                    btn.classList.add("active");
+                }
+            });
+
+            // Handle Item Filtering
+            for (let i = 0; i < items.length; i++) {
+                if (c === "all") {
+                    items[i].style.display = "block";
+                } else {
+                    if (items[i].classList.contains(c)) {
+                        items[i].style.display = "block";
+                    } else {
+                        items[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
