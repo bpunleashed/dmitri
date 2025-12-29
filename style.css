@@ -1,0 +1,39 @@
+:root {
+  --ink: #1a1a1a;
+  --paper: #fdfcf8; /* A slightly off-white, "book" feel */
+  --accent: #9b2226; /* Deep journalistic red */
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Georgia', serif; /* Classic news font */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif; /* Use Google Fonts for this */
+  font-weight: 900;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.work-item {
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.meta {
+  font-family: 'Inter', sans-serif; /* Clean sans-serif for metadata */
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
