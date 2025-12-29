@@ -1,39 +1,90 @@
+/* 1. Global Styles */
 :root {
-  --ink: #1a1a1a;
-  --paper: #fdfcf8; /* A slightly off-white, "book" feel */
-  --accent: #9b2226; /* Deep journalistic red */
+    --ink: #1a1a1a;
+    --paper: #fdfcf8; 
+    --accent: #9b2226; /* Deep journalistic red */
+    --gray: #666;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: 'Georgia', serif; /* Classic news font */
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5vw;
 }
 
-h1, h2 {
-  font-family: 'Playfair Display', serif; /* Use Google Fonts for this */
-  font-weight: 900;
+/* 2. Professional Navigation/Buttons */
+.filter-nav {
+    margin-bottom: 4rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
 }
 
+.filter-nav button {
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-right: 20px;
+    cursor: pointer;
+    color: var(--gray);
+    transition: color 0.3s;
+}
+
+.filter-nav button:hover {
+    color: var(--accent);
+}
+
+/* 3. The Grid Layout */
 .portfolio-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 4rem 2rem;
 }
 
+/* 4. Article Styling */
 .work-item {
-  border-top: 1px solid var(--ink);
-  padding-top: 1rem;
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
 }
 
 .meta {
-  font-family: 'Inter', sans-serif; /* Clean sans-serif for metadata */
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent);
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin: 0.5rem 0;
+    line-height: 1.2;
+}
+
+p {
+    color: #444;
+    margin-bottom: 1.5rem;
+}
+
+/* 5. Clean Links */
+.read-more {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    transition: all 0.3s;
+}
+
+.read-more:hover {
+    background-color: var(--accent);
+    color: white;
 }
